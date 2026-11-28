@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- NEW: Makes the page scale properly on mobile phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body { 
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f4f9;
+      color: #222222;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: #1e1e2e;
+      color: #ffffff;
+    }
+
+    /* NEW: Keeps content neatly centered on both phones and wide monitors */
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    h1 {
+      font-size: clamp(24px, 6vw, 32px);
+    }
+
+    h2 {
+      font-size: clamp(18px, 5vw, 24px);
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 6px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #e0e0e0;
+      color: #222222;
+      /* Prevents phones from zooming in when tapping fast on the click counter */
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #clock {
+      /* Automatically scales between 28px on tiny phones and 48px on desktop */
+      font-size: clamp(28px, 8vw, 48px);
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      max-width: 100%;
+      background-color: #ffd700;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .color-black { color: #222222; }
+    .color-blue  { color: #007bff; }
+    .color-green { color: #28a745; }
+    .color-red   { color: #dc3545; }
+
+    #count-display {
+      font-size: 42px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    hr {
+      margin: 35px auto;
+      width: 80%;
+      border: 0;
+      border-top: 1px solid #cccccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <button onclick="toggleDarkMode()">Toggle Dark / Light Mode 🌓</button>
+
+    <h1>Hello and Welcome👋</h1>
+    <h2>Anyway here is a clock👌</h2>
+    
+    <button onclick="toggleClock()">Show / Hide Clock</button>
+    <button onclick="changeColor()">Change Colour</button>
+
+    <br>
+
+    <div id="clock" class="hidden color-black">00:00:00.000</div>
+
+    <hr>
+
+    <h2>Click Counter 🖱️</h2>
+    <div id="count-display">0</div>
+    <button onclick="addClick()">Click Me (+1)</button>
+    <button onclick="resetClicks()">Reset</button>
+  </div>
+
+  <script>
+    // --- CLOCK CODE ---
+    const clockElement = document.getElementById("clock");
+    const colors = ["color-black", "color-blue", "color-green", "color-red"];
+    let currentColorIndex = 0;
+
+    function updateTime() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      const milliseconds = String(now.getMilliseconds()).padStart(3, "0");
+
+      clockElement.innerText = `${hours}:${minutes}:${seconds}.${milliseconds}`;
+    }
+    setInterval(updateTime, 10);
+    updateTime();
+
+    function toggleClock() {
+      clockElement.classList.toggle("hidden");
+    }
+
+    function changeColor() {
+      clockElement.classList.remove(colors[currentColorIndex]);
+      currentColorIndex = (currentColorIndex + 1) % colors.length;
+      clockElement.classList.add(colors[currentColorIndex]);
+    }
+
+    // --- DARK MODE CODE ---
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    // --- CLICK COUNTER CODE ---
+    let clickCount = 0;
+    const countDisplay = document.getElementById("count-display");
+
+    function addClick() {
+      clickCount++;
+      countDisplay.innerText = clickCount;
+    }
+
+    function resetClicks() {
+      clickCount = 0;
+      countDisplay.innerText = clickCount;
+    }
+  </script>
+
+</body>
+</html>
